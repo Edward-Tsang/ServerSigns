@@ -42,6 +42,12 @@ public class VersionTest {
         testDatas.add(new VersionData("1.12", V1_7 , true, true, false, false, false));
         testDatas.add(new VersionData("1.14", V1_12, true, true, false, false, false));
         testDatas.add(new VersionData("1.14", V1_14, false, true, true, true, false));
+        testDatas.add(new VersionData("1.21", V26_3, false, false, false, true, true));
+        testDatas.add(new VersionData("26.3", V1_12, true, true, false, false, false));
+        testDatas.add(new VersionData("26.3", V1_13, true, true, false, false, false));
+        testDatas.add(new VersionData("26.3", V1_21, true, true, false, false, false));
+        testDatas.add(new VersionData("26.3", V26_2, true, true, false, false, false));
+        testDatas.add(new VersionData("26.3", V26_3, false, true, true, true, false));
 
         initVersion("0.0");
     }
@@ -71,6 +77,16 @@ public class VersionTest {
         initVersion("spigot-1.11.2-R0.1-SNAPSHOT");
 
         assertTrue(isEqualsTo(V1_11));
+    }
+
+    @Test
+    public void testVersion_initVersion_with_year_based_version() {
+        for (final String version : new String[]{"26.3-R0.1-SNAPSHOT", "26.3.build.237-stable"}) {
+            initVersion("0.0");
+            initVersion(version);
+
+            assertTrue(version, isEqualsTo(V26_3));
+        }
     }
 
     @Test

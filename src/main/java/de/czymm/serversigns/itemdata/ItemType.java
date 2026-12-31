@@ -17,6 +17,7 @@
 
 package de.czymm.serversigns.itemdata;
 
+import de.czymm.serversigns.utils.MaterialConvertor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -38,7 +39,7 @@ public class ItemType extends ItemData implements IItemData {
         Material mat = Material.getMaterial(value);
         if (mat == null) {
             try {
-                mat = Material.getMaterial(Integer.parseInt(value));
+                mat = getMaterialById(Integer.parseInt(value));
             } catch (NumberFormatException ex) {
                 return null;
             } // Can't make an item without an ID!
@@ -53,6 +54,16 @@ public class ItemType extends ItemData implements IItemData {
         }
 
         return new ItemStack(mat);
+    }
+
+    @SuppressWarnings("deprecation")
+    private static Material getMaterialById(int id) {
+        try {
+            return Material.getMaterial(id);
+        } catch (NoSuchMethodError e) {
+            // Numeric ids were removed from the API in 1.13
+            return MaterialConvertor.getMaterialById(id);
+        }
     }
 
     @Override

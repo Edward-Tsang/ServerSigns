@@ -79,7 +79,9 @@ public class PlayerListener implements Listener {
                 // 1.20
                 "CHERRY_PRESSURE_PLATE",
                 // 1.21
-                "PALE_OAK_PRESSURE_PLATE"
+                "PALE_OAK_PRESSURE_PLATE",
+                // 26.3
+                "POPLAR_PRESSURE_PLATE"
             );
         }
     }
