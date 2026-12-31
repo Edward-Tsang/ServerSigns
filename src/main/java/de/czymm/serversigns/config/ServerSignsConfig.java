@@ -174,7 +174,12 @@ public class ServerSignsConfig implements IServerSignsConfig {
                 "PALE_OAK_SIGN",
                 "PALE_OAK_WALL_SIGN",
                 "PALE_OAK_HANGING_SIGN",
-                "PALE_OAK_WALL_HANGING_SIGN"
+                "PALE_OAK_WALL_HANGING_SIGN",
+                // 26.3
+                "POPLAR_SIGN",
+                "POPLAR_WALL_SIGN",
+                "POPLAR_HANGING_SIGN",
+                "POPLAR_WALL_HANGING_SIGN"
             );
         }
     }
@@ -298,7 +303,10 @@ public class ServerSignsConfig implements IServerSignsConfig {
     }
 
     public void setFromOldConfig(OldServerSignsConfig oldConfig) {
-        blocks = oldConfig.getBlocks();
+        // Pre-1.13 block ids can't be resolved on modern servers, keep the default blocks in this case
+        if (!oldConfig.getBlocks().isEmpty()) {
+            blocks = oldConfig.getBlocks();
+        }
         language = oldConfig.getLanguage();
         message_prefix = oldConfig.getMessageTag();
         message_colour = oldConfig.getMessageColour();

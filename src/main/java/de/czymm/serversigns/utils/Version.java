@@ -19,7 +19,10 @@ public enum Version {
     V1_18(1, 18),
     V1_19(1, 19),
     V1_20(1, 20),
-    V1_21(1, 21);
+    V1_21(1, 21),
+    V26_1(26, 1),
+    V26_2(26, 2),
+    V26_3(26, 3);
 
     private int major;
     private int minor;

@@ -21,6 +21,7 @@ import de.czymm.serversigns.config.IServerSignsConfig;
 import de.czymm.serversigns.persist.PersistenceEntry;
 import de.czymm.serversigns.persist.mapping.BlocksIdMapper;
 import de.czymm.serversigns.persist.mapping.ColouredStringMapper;
+import de.czymm.serversigns.utils.MaterialUtils;
 import org.bukkit.Material;
 
 import java.util.Arrays;
@@ -29,7 +30,7 @@ import java.util.List;
 
 public class OldServerSignsConfig implements IServerSignsConfig {
     @PersistenceEntry(configMapper = BlocksIdMapper.class)
-    private EnumSet<Material> blocks = EnumSet.of(Material.WALL_SIGN, Material.SIGN_POST);
+    private EnumSet<Material> blocks = MaterialUtils.getMaterials("WALL_SIGN", "SIGN_POST");
 
     @PersistenceEntry
     private String language = "en";

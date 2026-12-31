@@ -88,3 +88,8 @@ v4.10.0
 
 v4.10.1
 * Fix error loading plate and sign for minecraft 1.21.1
+
+v4.11.0
+* Add support of minecraft 26.3
+  * Add new poplar plate and signs
+* Fix errors when loading numeric item ids or a pre-v4 config on minecraft 1.13+
